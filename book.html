@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Информация о книге — ХИРАД книжный магазин">
+    <title id="bookPageTitle">Книга — ХИРАД</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M8 6C8 4.89 8.89 4 10 4H30C31.1 4 32 4.89 32 6V34C32 35.1 31.1 36 30 36H10C8.89 36 8 35.1 8 34V6Z"
+                            fill="#346156" opacity="0.2" />
+                        <path d="M12 8H28V32H12V8Z" fill="#346156" opacity="0.4" />
+                        <path
+                            d="M6 10C6 8.89 6.89 8 8 8H26C27.1 8 28 8.89 28 10V36C28 37.1 27.1 38 26 38H8C6.89 38 6 37.1 6 36V10Z"
+                            fill="#346156" />
+                        <rect x="10" y="14" width="12" height="2" rx="1" fill="white" />
+                        <rect x="10" y="19" width="10" height="2" rx="1" fill="white" opacity="0.7" />
+                        <rect x="10" y="24" width="8" height="2" rx="1" fill="white" opacity="0.5" />
+                    </svg>
+                </div>
+                <div><span class="logo-text">ХИРАД</span><span class="logo-sub">книжный магазин</span></div>
+            </a>
+            <nav class="main-nav">
+                <div class="nav-item"><a href="index.html" class="nav-link">Главная</a></div>
+                <div class="nav-item">
+                    <div class="nav-link">Жанры
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </div>
+                    <div class="dropdown">
+                        <a href="genres.html?genre=all" class="dropdown-item"><span class="d-icon">📚</span>Все
+                            жанры</a>
+                        <a href="genres.html?genre=roman" class="dropdown-item"><span class="d-icon">📖</span>Романы</a>
+                        <a href="genres.html?genre=detective" class="dropdown-item"><span
+                                class="d-icon">🔍</span>Детективы</a>
+                        <a href="genres.html?genre=fantasy" class="dropdown-item"><span
+                                class="d-icon">✨</span>Фэнтези</a>
+                        <a href="genres.html?genre=horror" class="dropdown-item"><span class="d-icon">🌑</span>Ужасы</a>
+                        <a href="genres.html?genre=scifi" class="dropdown-item"><span class="d-icon">🚀</span>Науч.
+                            фантастика</a>
+                        <a href="genres.html?genre=business" class="dropdown-item"><span
+                                class="d-icon">💼</span>Бизнес</a>
+                        <a href="genres.html?genre=children" class="dropdown-item"><span
+                                class="d-icon">🧒</span>Детские</a>
+                        <a href="genres.html?genre=science" class="dropdown-item"><span
+                                class="d-icon">🔬</span>Наука</a>
+                        <a href="genres.html?genre=comics" class="dropdown-item"><span
+                                class="d-icon">🎨</span>Комиксы</a>
+                    </div>
+                </div>
+
+
+            </nav>
+            <button class="mobile-nav-toggle" id="mobileNavToggle"><span></span><span></span><span></span></button>
+            <div class="search-bar">
+                <input type="text" placeholder="Поиск книг, авторов...">
+                <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg></span>
+            </div>
+            <div class="header-actions">
+                <a href="favorites.html" class="header-action-btn" id="favoritesBtn" title="Избранное"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg><span class="badge">3</span></a>
+                <a href="cart.html" class="header-action-btn" id="cartBtn" title="Корзина"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg><span class="badge" id="cartBadge">2</span></a>
+                <a href="profile.html" class="header-action-btn" id="profileBtn" title="Профиль"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-panel">
+            <a href="index.html" class="mobile-nav-link">🏠 Главная</a>
+            <div class="mobile-nav-link" id="mobileGenresToggle">📚 Жанры
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </div>
+            <div class="mobile-submenu" id="mobileGenresMenu">
+                <a href="genres.html?genre=all">Все жанры</a>
+                <a href="genres.html?genre=roman">Романы</a>
+                <a href="genres.html?genre=detective">Детективы</a>
+                <a href="genres.html?genre=fantasy">Фэнтези</a>
+                <a href="genres.html?genre=business">Бизнес</a>
+                <a href="genres.html?genre=children">Детские</a>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- BREADCRUMB -->
+    <div style="background:var(--bg-light);border-bottom:1px solid var(--border-light);padding:12px 0;">
+        <div class="container">
+            <div class="breadcrumb" style="justify-content:flex-start;color:var(--text-medium);">
+                <a href="index.html" style="color:var(--primary);">Главная</a>
+                <span>/</span>
+                <a href="genres.html?genre=all" style="color:var(--primary);" id="bookBreadcrumbGenre">Каталог</a>
+                <span>/</span>
+                <span id="bookBreadcrumbTitle">Книга</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOK DETAIL -->
+    <div class="container">
+        <div class="book-detail-layout" id="bookDetailLayout">
+            <!-- Filled by JS -->
+        </div>
+    </div>
+
+    <!-- RELATED BOOKS -->
+    <div class="container">
+        <section class="related-books-section">
+            <h2 class="section-title">
+                <span class="icon"><i data-lucide="library" style="width:22px;height:22px;"></i></span>
+                Похожие книги
+            </h2>
+            <div class="books-slider-wrapper">
+                <button class="slider-arrow prev" data-slider="relatedBooks"><i data-lucide="chevron-left"
+                        style="width:20px;height:20px;"></i></button>
+                <div class="books-slider" id="relatedBooks"></div>
+                <button class="slider-arrow next" data-slider="relatedBooks"><i data-lucide="chevron-right"
+                        style="width:20px;height:20px;"></i></button>
+            </div>
+        </section>
+
+        <section class="related-books-section" style="margin-top: 40px;">
+            <h2 class="section-title">
+                <span class="icon"><i data-lucide="pen-tool" style="width:22px;height:22px;"></i></span>
+                Книги этого автора
+            </h2>
+            <div class="books-slider-wrapper">
+                <button class="slider-arrow prev" data-slider="authorBooksSlider"><i data-lucide="chevron-left"
+                        style="width:20px;height:20px;"></i></button>
+                <div class="books-slider" id="authorBooksSlider"></div>
+                <button class="slider-arrow next" data-slider="authorBooksSlider"><i data-lucide="chevron-right"
+                        style="width:20px;height:20px;"></i></button>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-text">ХИРАД</div>
+                    <p>Ваш надёжный книжный магазин с доставкой по всему Узбекистану.</p>
+                    <div class="footer-social">
+                        <a href="#"><i data-lucide="instagram"></i></a>
+                        <a href="#"><i data-lucide="facebook"></i></a>
+                        <a href="#"><i data-lucide="send"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Жанры</h4>
+                    <ul>
+                        <li><a href="genres.html?genre=roman">Романы</a></li>
+                        <li><a href="genres.html?genre=detective">Детективы</a></li>
+                        <li><a href="genres.html?genre=fantasy">Фэнтези</a></li>
+                        <li><a href="genres.html?genre=business">Бизнес</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Покупателям</h4>
+                    <ul>
+                        <li><a href="#">Как заказать</a></li>
+                        <li><a href="#">Доставка</a></li>
+                        <li><a href="#">Оплата</a></li>
+                        <li><a href="authors.html">Авторы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="tel:+998951234567">📞 +998 (95) 123-45-67</a></li>
+                        <li><a href="mailto:info@hirad.uz">📧 info@hirad.uz</a></li>
+                        <li><a href="contacts.html">Написать нам</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 ХИРАД. Все права защищены.</div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i data-lucide="chevron-up" style="width:24px;height:24px;"></i></button>
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        const bookDescriptions = [
+            'Захватывающая история о любви и предательстве, разворачивающаяся на фоне величественных пейзажей. Автор мастерски переплетает судьбы героев, создавая незабываемое полотно человеческих страстей и переживаний.',
+            'Психологический триллер, держащий читателя в напряжении до последней страницы. Детальное исследование темных сторон человеческой природы в современном мегаполисе.',
+            'Магический мир, где добро и зло сплелись в смертельной схватке. Приключения главного героя заставят вас забыть о реальности и погрузиться в вихрь событий.',
+            'Документальное расследование, перевернувшее представление о мировой истории. Автор опирается на засекреченные архивы и свидетельства очевидцев.',
+            'Поэтичное повествование о поиске себя в эпоху перемен. Лирический роман, покоривший сердца миллионов читателей по всему миру.',
+            'Острая социальная сатира, бьющая точно в цель. Под маской иронии — серьёзный разговор о проблемах современного общества.',
+        ];
+
+        const genresList = ['Роман', 'Детектив', 'Фэнтези', 'Ужасы', 'Бизнес', 'Наука', 'Детские', 'Классика'];
+        const publishers = ['Эксмо', 'АСТ', 'Азбука', 'МИФ', 'Альпина', 'Corpus'];
+        const languages = ['Русский', 'Узбекский', 'Английский'];
+        const covers = ['Твёрдая обложка', 'Мягкая обложка', 'Суперобложка'];
+        const tags = [['роман', 'любовь', 'драма', 'классика'], ['детектив', 'тайна', 'расследование'], ['фэнтези', 'магия', 'приключения'], ['наука', 'познание', 'факты'], ['бизнес', 'успех', 'мотивация']];
+
+        function generateBook(id) {
+            const seed = parseInt(id) || 0;
+            const titles = ['Зима лжи', 'Серебряный лес', 'Глаз ужаса', 'Шёпот любви', 'Путь наверх', 'Волшебный сад', 'Тени прошлого', 'Огненный закат', 'Ночной странник', 'Последний рассвет', 'Ледяное сердце', 'Дорога домой'];
+            const authors = ['Екатерина Иванова', 'Елена Волкова', 'Элиза Блэквуд', 'Клара Элиза', 'Артур Рид', 'Лили Медоубрук', 'Андрей Петров', 'Мария Сомова', 'Дмитрий Козлов', 'Ольга Ким'];
+            const title = titles[seed % titles.length];
+            const author = authors[seed % authors.length];
+            const oldPrice = (Math.floor(seed * 13.7 + 50) % 50 + 50) * 1000;
+            const discount = (seed * 7 + 10) % 35 + 10;
+            const newPrice = Math.round(oldPrice * (1 - discount / 100) / 1000) * 1000;
+            const rating = ((seed * 0.3 + 3.5) % 1.5 + 3.5).toFixed(1);
+            const reviews = (seed * 17 + 42) % 300 + 20;
+            const pages = (seed * 37 + 180) % 500 + 100;
+            const year = 2015 + (seed % 10);
+            const genre = genresList[seed % genresList.length];
+            const publisher = publishers[seed % publishers.length];
+            const lang = languages[seed % languages.length];
+            const cover = covers[seed % covers.length];
+            const desc = bookDescriptions[seed % bookDescriptions.length];
+            const tag = tags[seed % tags.length];
+            const badgeTypes = ['new', 'hit', 'sale', '', '', ''];
+            const badge = badgeTypes[seed % badgeTypes.length];
+            const weight = (seed * 0.1 + 0.3).toFixed(1);
+            const isAudiobook = (seed % 7 === 0);
+            const isbn = `978-5-${(seed * 1234 + 10000).toString().slice(0, 5)}-${seed % 9}`;
+            return { id, title, author, oldPrice, newPrice, discount, rating, reviews, pages, year, genre: isAudiobook ? 'Аудиокнига' : genre, publisher, lang, cover, desc, tag, badge, weight, isbn, isAudiobook };
+        }
+
+        function starsHTML(rating, size = 20) {
+            return Array.from({ length: 5 }, (_, i) => {
+                const filled = i < Math.round(parseFloat(rating));
+                return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filled ? '#f5a623' : '#ddd'}" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+            }).join('');
+        }
+
+        function formatPrice(p) { return p.toLocaleString('ru-RU') + ' сум'; }
+
+        function renderBookDetail(book) {
+            document.title = `${book.title} — ХИРАД`;
+            document.getElementById('bookBreadcrumbTitle').textContent = book.title;
+            document.getElementById('bookBreadcrumbGenre').textContent = book.genre;
+
+            const coverColors = [
+                'linear-gradient(135deg,#346156,#4a8a74)',
+                'linear-gradient(135deg,#2c3e50,#3498db)',
+                'linear-gradient(135deg,#8e44ad,#3498db)',
+                'linear-gradient(135deg,#c75050,#e67700)',
+                'linear-gradient(135deg,#2a4f46,#346156)',
+            ];
+            const coverBg = coverColors[book.id % coverColors.length];
+            const imagePath = `assets/images/book${(book.id % 6) + 1}.png`;
+
+            const badgeHTML = book.badge === 'new' ? '<span class="book-detail-cover-badge" style="background:var(--primary)">Новинка</span>'
+                : book.badge === 'hit' ? '<span class="book-detail-cover-badge" style="background:var(--accent)">Хит</span>'
+                    : book.badge === 'sale' ? `<span class="book-detail-cover-badge" style="background:#e67700">-${book.discount}%</span>`
+                        : '';
+
+            const audioBadge = book.isAudiobook ? '<div style="position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.8); color:white; padding:8px 16px; border-radius:24px; display:flex; align-items:center; gap:8px; font-size:15px; font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,0.15); z-index:10;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18v3c0 .6.4 1 1 1h4v-8H3v4z"></path><path d="M22 18v3c0 .6-.4 1-1 1h-4v-8h4v4z"></path><path d="M12 2v2"></path><path d="M12 21v2"></path><path d="M22 10a10 10 0 1 0-20 0"></path></svg> Аудиокнига</div>' : '';
+
+            document.getElementById('bookDetailLayout').innerHTML = `
+        <div class="book-detail-cover" style="position:relative;">
+            <img src="${imagePath}" alt="${book.title}" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+            ${badgeHTML}
+            ${audioBadge}
+            <div class="book-detail-cover-actions">
+                <button class="cover-action-btn" id="wishlistDetailBtn" title="В избранное" onclick="toggleWishlistDetail(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button class="cover-action-btn" title="Поделиться" onclick="navigator.share ? navigator.share({title:'${book.title}'}) : showToast('Ссылка скопирована!')">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="book-detail-info">
+            <span class="book-detail-genre">${book.genre}</span>
+            <h1 class="book-detail-title">${book.title}</h1>
+            <p class="book-detail-author">Автор: <a href="authors.html">${book.author}</a></p>
+
+            <div class="book-detail-rating">
+                <div class="detail-stars">${starsHTML(book.rating)}</div>
+                <span class="detail-rating-num">${book.rating}</span>
+                <span class="detail-reviews">${book.reviews} отзывов</span>
+            </div>
+
+            <div class="book-detail-price-block">
+                <span class="detail-price-new">${formatPrice(book.newPrice)}</span>
+                <span class="detail-price-old">${formatPrice(book.oldPrice)}</span>
+                <span class="detail-discount">-${book.discount}%</span>
+            </div>
+
+            <div class="book-detail-actions">
+                <button class="btn-add-cart" id="addCartBtn" onclick="addToCartDetail('${book.title}')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    В корзину
+                </button>
+                <button class="btn-wishlist-detail" style="background:var(--accent); color:white; border-color:var(--accent);" onclick="window.location.href='cart.html'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    Купить
+                </button>
+            </div>
+            
+            <button class="btn-read-fragment" style="background:var(--primary-bg); color:var(--primary-dark); border:1px solid var(--primary-dark); display:flex; align-items:center; gap:8px; padding:12px 24px; border-radius:8px; font-weight:600; cursor:pointer; width:100%; justify-content:center; margin-bottom:24px; transition:0.3s;" onmouseover="this.style.background='var(--primary-dark)'; this.style.color='white'" onmouseout="this.style.background='var(--primary-bg)'; this.style.color='var(--primary-dark)'" onclick="showToast('${book.isAudiobook ? 'Воспроизведение аудио-фрагмента...' : 'Открывается фрагмент книги...'}')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${book.isAudiobook ? '<polygon points="5 3 19 12 5 21 5 3"></polygon>' : '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>'}</svg>
+                ${book.isAudiobook ? 'Слушать фрагмент' : 'Прочитать часть книги'}
+            </button>
+
+            <div class="book-detail-specs">
+                <h3>Характеристики</h3>
+                <div class="specs-grid">
+                    <div class="spec-item"><span class="spec-label">Автор</span><span class="spec-value">${book.author}</span></div>
+                    <div class="spec-item"><span class="spec-label">Издательство</span><span class="spec-value">${book.publisher}</span></div>
+                    <div class="spec-item"><span class="spec-label">Год издания</span><span class="spec-value">${book.year}</span></div>
+                    <div class="spec-item"><span class="spec-label">Страниц</span><span class="spec-value">${book.pages}</span></div>
+                    <div class="spec-item"><span class="spec-label">Язык</span><span class="spec-value">${book.lang}</span></div>
+                    <div class="spec-item"><span class="spec-label">Переплёт</span><span class="spec-value">${book.cover}</span></div>
+                    <div class="spec-item"><span class="spec-label">Вес</span><span class="spec-value">${book.weight} кг</span></div>
+                    <div class="spec-item"><span class="spec-label">ISBN</span><span class="spec-value">${book.isbn}</span></div>
+                    <div class="spec-item"><span class="spec-label">Жанр</span><span class="spec-value">${book.genre}</span></div>
+                    <div class="spec-item"><span class="spec-label">Рейтинг</span><span class="spec-value">⭐ ${book.rating} (${book.reviews})</span></div>
+                </div>
+            </div>
+
+            <div class="book-detail-desc">
+                <h3>Описание</h3>
+                <p>${book.desc}</p>
+            </div>
+
+            <div class="book-detail-tags" style="margin-bottom: 30px;">
+                ${book.tag.map(t => `<span class="book-tag">#${t}</span>`).join('')}
+            </div>
+
+            <div class="book-detail-reviews">
+                <h3 style="margin-bottom: 20px;">Отзывы (3)</h3>
+                <div class="review" style="background:var(--bg-light); padding:20px; border-radius:12px; margin-bottom:16px;">
+                    <div style="font-weight:600; margin-bottom:8px;">Анна С. <span style="color:#f5a623; margin-left:8px;">⭐⭐⭐⭐⭐</span></div>
+                    <p style="color:var(--text-medium); font-size:14px; margin:0;">Прекрасная книга, прочитала на одном дыхании! Очень советую всем любителям жанра.</p>
+                </div>
+                <div class="review" style="background:var(--bg-light); padding:20px; border-radius:12px; margin-bottom:16px;">
+                    <div style="font-weight:600; margin-bottom:8px;">Михаил В. <span style="color:#f5a623; margin-left:8px;">⭐⭐⭐⭐</span></div>
+                    <p style="color:var(--text-medium); font-size:14px; margin:0;">Хороший сюжет, но концовка немного скомкана. В целом, потраченного времени не жалею.</p>
+                </div>
+                <div class="review" style="background:var(--bg-light); padding:20px; border-radius:12px; margin-bottom:16px;">
+                    <div style="font-weight:600; margin-bottom:8px;">Елена К. <span style="color:#f5a623; margin-left:8px;">⭐⭐⭐⭐⭐</span></div>
+                    <p style="color:var(--text-medium); font-size:14px; margin:0;">Одно из лучших произведений автора. Оформление книги тоже на высоте.</p>
+                </div>
+            </div>
+        </div>
+    `;
+        }
+
+        function addToCartDetail(title) {
+            const btn = document.getElementById('addCartBtn');
+            btn.style.background = 'var(--primary-dark)';
+            btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Добавлено!`;
+            const badge = document.getElementById('cartBadge');
+            if (badge) badge.textContent = parseInt(badge.textContent || 0) + 1;
+            showToast(`«${title}» добавлена в корзину`);
+            setTimeout(() => {
+                btn.style.background = '';
+                btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> В корзину`;
+            }, 2000);
+        }
+
+        function toggleWishlistDetail(btn) {
+            const isFilled = btn.dataset.filled === 'true';
+            btn.dataset.filled = isFilled ? 'false' : 'true';
+            const svgs = btn.querySelectorAll('svg');
+            svgs.forEach(svg => svg.setAttribute('fill', isFilled ? 'none' : '#c75050'));
+            btn.style.color = isFilled ? '' : '#c75050';
+            showToast(isFilled ? 'Удалено из избранного' : 'Добавлено в избранное ❤️');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id')) || 0;
+            const book = generateBook(id);
+            renderBookDetail(book);
+
+            // Related books
+            const related = document.getElementById('relatedBooks');
+            if (related) {
+                let html = '';
+                for (let i = 1; i <= 8; i++) html += createBookCard((id + i) % 50);
+                related.innerHTML = html;
+            }
+
+            // Author books
+            const authorBooks = document.getElementById('authorBooksSlider');
+            if (authorBooks) {
+                let html = '';
+                for (let i = 1; i <= 6; i++) html += createBookCard((parseInt(id) * 7 + i) % 100);
+                authorBooks.innerHTML = html;
+            }
+
+            initSliderArrows();
+            initBackToTop();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+
+    <!-- MOBILE BOTTOM NAV + SEARCH OVERLAY -->
+    <nav class="bottom-nav" id="bottomNav">
+        <a href="index.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            <span class="bn-label">Главная</span>
+        </a>
+        <a href="cart.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <span class="bn-label">Корзина</span>
+        </a>
+        <button class="bn-item bn-center" id="mobileSearchBtn">
+            <div class="bn-center-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+            </div>
+            <span class="bn-label">Поиск</span>
+        </button>
+        <a href="favorites.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            <span class="bn-label">Избранное</span>
+        </a>
+        <a href="profile.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span class="bn-label">Профиль</span>
+        </a>
+    </nav>
+    <div class="mobile-search-overlay" id="mobileSearchOverlay">
+        <div class="mobile-search-top">
+            <button class="ms-back-btn" id="mobileSearchClose">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m19 12H5" />
+                    <polyline points="12 19 5 12 12 5" />
+                </svg>
+            </button>
+            <div class="ms-input-wrap">
+                <div class="ms-input-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </div>
+                <input type="text" id="mobileSearchInput" placeholder="Поиск книг, авторов...">
+            </div>
+        </div>
+        <div class="mobile-search-body">
+            <div class="ms-section-title">Популярные запросы</div>
+            <div class="ms-tags">
+                <span class="ms-tag">Достоевский</span><span class="ms-tag">Толстой</span>
+                <span class="ms-tag">Детектив</span><span class="ms-tag">Фэнтези</span>
+                <span class="ms-tag">Бестселлер</span><span class="ms-tag">Новинки</span>
+            </div>
+            <div class="ms-section-title">Жанры</div>
+            <div class="ms-genre-chips">
+                <a class="ms-genre-chip" href="genres.html?genre=roman">📖 Романы</a>
+                <a class="ms-genre-chip" href="genres.html?genre=detective">🔍 Детективы</a>
+                <a class="ms-genre-chip" href="genres.html?genre=fantasy">✨ Фэнтези</a>
+                <a class="ms-genre-chip" href="genres.html?genre=business">💼 Бизнес</a>
+                <a class="ms-genre-chip" href="genres.html?genre=children">🧒 Детские</a>
+                <a class="ms-genre-chip" href="genres.html?genre=science">🔬 Наука</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

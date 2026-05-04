@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог книг по жанрам — ХИРАД книжный магазин">
+    <title>Жанры — ХИРАД</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .genre-circles-wrap {
+            padding: 28px 0 10px;
+        }
+
+        /* Active genre circle: swap to primary green */
+        .genre-circle-btn.active .category-circle {
+            background: linear-gradient(135deg, #346156, #4a8a74) !important;
+            box-shadow: 0 6px 20px rgba(52, 97, 86, 0.45);
+            transform: scale(1.08);
+        }
+
+        .genre-circle-btn.active .category-name {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Remove button default styles */
+        .genre-circle-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M8 6C8 4.89 8.89 4 10 4H30C31.1 4 32 4.89 32 6V34C32 35.1 31.1 36 30 36H10C8.89 36 8 35.1 8 34V6Z"
+                            fill="#346156" opacity="0.2" />
+                        <path d="M12 8H28V32H12V8Z" fill="#346156" opacity="0.4" />
+                        <path
+                            d="M6 10C6 8.89 6.89 8 8 8H26C27.1 8 28 8.89 28 10V36C28 37.1 27.1 38 26 38H8C6.89 38 6 37.1 6 36V10Z"
+                            fill="#346156" />
+                        <rect x="10" y="14" width="12" height="2" rx="1" fill="white" />
+                        <rect x="10" y="19" width="10" height="2" rx="1" fill="white" opacity="0.7" />
+                        <rect x="10" y="24" width="8" height="2" rx="1" fill="white" opacity="0.5" />
+                    </svg>
+                </div>
+                <div><span class="logo-text">ХИРАД</span><span class="logo-sub">книжный магазин</span></div>
+            </a>
+            <nav class="main-nav">
+                <div class="nav-item"><a href="index.html" class="nav-link">Главная</a></div>
+                <div class="nav-item">
+                    <div class="nav-link active">Жанры
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </div>
+                    <div class="dropdown">
+                        <a href="genres.html?genre=all" class="dropdown-item"><span class="d-icon">📚</span>Все
+                            жанры</a>
+                        <a href="genres.html?genre=roman" class="dropdown-item"><span class="d-icon">📖</span>Романы</a>
+                        <a href="genres.html?genre=detective" class="dropdown-item"><span
+                                class="d-icon">🔍</span>Детективы</a>
+                        <a href="genres.html?genre=fantasy" class="dropdown-item"><span
+                                class="d-icon">✨</span>Фэнтези</a>
+                        <a href="genres.html?genre=horror" class="dropdown-item"><span class="d-icon">🌑</span>Ужасы</a>
+                        <a href="genres.html?genre=scifi" class="dropdown-item"><span class="d-icon">🚀</span>Научная
+                            фантастика</a>
+                        <a href="genres.html?genre=business" class="dropdown-item"><span
+                                class="d-icon">💼</span>Бизнес</a>
+                        <a href="genres.html?genre=children" class="dropdown-item"><span
+                                class="d-icon">🧒</span>Детские</a>
+                        <a href="genres.html?genre=science" class="dropdown-item"><span
+                                class="d-icon">🔬</span>Наука</a>
+                        <a href="genres.html?genre=comics" class="dropdown-item"><span
+                                class="d-icon">🎨</span>Комиксы</a>
+                    </div>
+                </div>
+                
+                
+            </nav>
+            <button class="mobile-nav-toggle" id="mobileNavToggle"><span></span><span></span><span></span></button>
+            <div class="search-bar">
+                <input type="text" placeholder="Поиск книг, авторов...">
+                <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg></span>
+            </div>
+            <div class="header-actions">
+                <a href="favorites.html" class="header-action-btn" id="favoritesBtn" title="Избранное"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg><span class="badge">3</span></a>
+                <a href="cart.html" class="header-action-btn" id="cartBtn" title="Корзина"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg><span class="badge" id="cartBadge">2</span></a>
+                <a href="profile.html" class="header-action-btn" id="profileBtn" title="Профиль"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-panel">
+            <a href="index.html" class="mobile-nav-link">🏠 Главная</a>
+            <div class="mobile-nav-link active" id="mobileGenresToggle">📚 Жанры
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </div>
+            <div class="mobile-submenu show" id="mobileGenresMenu">
+                <a href="genres.html?genre=all">Все жанры</a>
+                <a href="genres.html?genre=roman">Романы</a>
+                <a href="genres.html?genre=detective">Детективы</a>
+                <a href="genres.html?genre=fantasy">Фэнтези</a>
+                <a href="genres.html?genre=horror">Ужасы</a>
+                <a href="genres.html?genre=scifi">Научная фантастика</a>
+                <a href="genres.html?genre=business">Бизнес</a>
+                <a href="genres.html?genre=children">Детские</a>
+                <a href="genres.html?genre=science">Наука</a>
+                <a href="genres.html?genre=comics">Комиксы</a>
+            </div>
+            
+            
+        </div>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a>
+                <span>/</span>
+                <span id="breadcrumbGenre">Жанры</span>
+            </div>
+            <h1 id="pageTitle">Каталог книг</h1>
+            <p id="pageSubtitle">Широкий выбор книг по всем жанрам с доставкой по Узбекистану</p>
+        </div>
+    </section>
+
+    <!-- GENRE CIRCLES FILTER -->
+    <div class="container">
+        <div class="genre-circles-wrap">
+            <div class="categories-grid" id="genreCirclesGrid">
+
+                <button class="category-item genre-circle-btn" data-genre="all">
+                    <div class="category-circle" style="background:linear-gradient(135deg,#346156,#4a8a74);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                            <path d="M8 7h6" />
+                            <path d="M8 11h8" />
+                        </svg>
+                    </div>
+                    <span class="category-name">Все</span>
+                </button>
+
+                <button class="category-item genre-circle-btn" data-genre="roman">
+                    <div class="category-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                            <path d="M8 7h6" />
+                            <path d="M8 11h8" />
+                        </svg>
+                    </div>
+                    <span class="category-name">Романы</span>
+                </button>
+
+                <button class="category-item genre-circle-btn" data-genre="detective">
+                    <div class="category-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.35-4.35" />
+                        </svg>
+                    </div>
+                    <span class="category-name">Детективы</span>
+                </button>
+
+                <button class="category-item genre-circle-btn" data-genre="horror">
+                    <div class="category-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                        </svg>
+                    </div>
+                    <span class="category-name">Ужасы</span>
+                </button>
+
+                <button class="category-item genre-circle-btn" data-genre="fantasy">
+                    <div class="category-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="m12 3-1.9 5.8a2 2 0 0 1-1.287 1.288L3 12l5.8 1.9a2 2 0 0 1 1.288 1.287L12 21l1.9-5.8a2 2 0 0 1 1.287-1.288L21 12l-5.8-1.9a2 2 0 0 1-1.288-1.287Z" />
+                        </svg>
+                    </div>
+                    <span class="category-name">Фэнтези</span>
+                </button>
+
+                <button class="category-item genre-circle-btn" data-genre="scifi">
+                    <div class="category-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z" />
+                            <path d="M2 12h20" />
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                    </div>
+                    <span class="category-name">Науч. фант.</span>
+                </button>
+
+                <button class="category-item genre-circle-btn" data-genre="business">
+                    <div class="category-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                        </svg>
+                    </div>
+                    <span class="category-name">Бизнес</span>
+                </button>
+
+                <button class="category-item genre-circle-btn" data-genre="children">
+                    <div class="category-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <span class="category-name">Детские</span>
+                </button>
+
+                <button class="category-item genre-circle-btn" data-genre="science">
+                    <div class="category-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                        </svg>
+                    </div>
+                    <span class="category-name">Наука</span>
+                </button>
+
+                <button class="category-item genre-circle-btn" data-genre="comics">
+                    <div class="category-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z" />
+                        </svg>
+                    </div>
+                    <span class="category-name">Комиксы</span>
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKS GRID -->
+    <section class="section">
+        <div class="container">
+            <div class="books-grid" id="genreBooksGrid"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-text">ХИРАД</div>
+                    <p>Ваш надёжный книжный магазин с доставкой по всему Узбекистану.</p>
+                    <div class="footer-social">
+                        <a href="#"><i data-lucide="instagram"></i></a>
+                        <a href="#"><i data-lucide="facebook"></i></a>
+                        <a href="#"><i data-lucide="send"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Жанры</h4>
+                    <ul>
+                        <li><a href="genres.html?genre=roman">Романы</a></li>
+                        <li><a href="genres.html?genre=detective">Детективы</a></li>
+                        <li><a href="genres.html?genre=fantasy">Фэнтези</a></li>
+                        <li><a href="genres.html?genre=business">Бизнес</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Покупателям</h4>
+                    <ul>
+                        <li><a href="#">Как заказать</a></li>
+                        <li><a href="#">Доставка</a></li>
+                        <li><a href="#">Оплата</a></li>
+                        <li><a href="authors.html">Авторы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="tel:+998951234567">📞 +998 (95) 123-45-67</a></li>
+                        <li><a href="mailto:info@hirad.uz">📧 info@hirad.uz</a></li>
+                        <li><a href="contacts.html">Написать нам</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 ХИРАД. Все права защищены.</div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i data-lucide="chevron-up" style="width:24px;height:24px;"></i></button>
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        const genreNames = {
+            all: 'Все жанры', roman: 'Романы', detective: 'Детективы',
+            fantasy: 'Фэнтези', horror: 'Ужасы', scifi: 'Научная фантастика',
+            business: 'Бизнес-литература', children: 'Детские книги',
+            science: 'Наука и образование', comics: 'Комиксы и манга', design: 'Дизайн'
+        };
+
+        function getGenreFromURL() {
+            return new URLSearchParams(window.location.search).get('genre') || 'all';
+        }
+
+        function setActiveGenre(genre) {
+            // Update circles
+            document.querySelectorAll('.genre-circle-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.genre === genre);
+            });
+            const name = genreNames[genre] || 'Каталог';
+            document.getElementById('pageTitle').textContent = name;
+            document.getElementById('breadcrumbGenre').textContent = name;
+            document.getElementById('pageSubtitle').textContent =
+                genre === 'all' ? 'Широкий выбор книг по всем жанрам с доставкой по Узбекистану'
+                    : `Лучшие книги в жанре «${name}» с доставкой по Узбекистану`;
+            renderGenreBooks(genre);
+        }
+
+        function renderGenreBooks(genre) {
+            const grid = document.getElementById('genreBooksGrid');
+            const count = genre === 'all' ? 24 : 16;
+            let html = '';
+            for (let i = 0; i < count; i++) {
+                html += createBookCard(i + (genre.charCodeAt(0) || 0));
+            }
+            grid.innerHTML = html;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const genre = getGenreFromURL();
+            setActiveGenre(genre);
+
+            document.querySelectorAll('.genre-circle-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const g = btn.dataset.genre;
+                    history.pushState({}, '', `genres.html?genre=${g}`);
+                    setActiveGenre(g);
+                });
+            });
+        });
+    </script>
+
+    <!-- MOBILE BOTTOM NAV + SEARCH OVERLAY -->
+        <nav class="bottom-nav" id="bottomNav">
+        <a href="index.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="bn-label">Главная</span>
+        </a>
+        <a href="cart.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="bn-label">Корзина</span>
+        </a>
+        <button class="bn-item bn-center" id="mobileSearchBtn">
+            <div class="bn-center-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+            <span class="bn-label">Поиск</span>
+        </button>
+        <a href="favorites.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="bn-label">Избранное</span>
+        </a>
+        <a href="profile.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="bn-label">Профиль</span>
+        </a>
+    </nav>
+    <div class="mobile-search-overlay" id="mobileSearchOverlay">
+        <div class="mobile-search-top">
+            <button class="ms-back-btn" id="mobileSearchClose">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m19 12H5" />
+                    <polyline points="12 19 5 12 12 5" />
+                </svg>
+            </button>
+            <div class="ms-input-wrap">
+                <div class="ms-input-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </div>
+                <input type="text" id="mobileSearchInput" placeholder="Поиск книг, авторов...">
+            </div>
+        </div>
+        <div class="mobile-search-body">
+            <div class="ms-section-title">Популярные запросы</div>
+            <div class="ms-tags">
+                <span class="ms-tag">Достоевский</span><span class="ms-tag">Толстой</span>
+                <span class="ms-tag">Детектив</span><span class="ms-tag">Фэнтези</span>
+                <span class="ms-tag">Бестселлер</span><span class="ms-tag">Новинки</span>
+            </div>
+            <div class="ms-section-title">Жанры</div>
+            <div class="ms-genre-chips">
+                <a class="ms-genre-chip" href="genres.html?genre=roman">📖 Романы</a>
+                <a class="ms-genre-chip" href="genres.html?genre=detective">🔍 Детективы</a>
+                <a class="ms-genre-chip" href="genres.html?genre=fantasy">✨ Фэнтези</a>
+                <a class="ms-genre-chip" href="genres.html?genre=business">💼 Бизнес</a>
+                <a class="ms-genre-chip" href="genres.html?genre=children">🧒 Детские</a>
+                <a class="ms-genre-chip" href="genres.html?genre=science">🔬 Наука</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

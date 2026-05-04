@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Корзина покупок — ХИРАД">
+    <title>Корзина — ХИРАД</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 30px;
+            padding: 20px 0 60px;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            position: relative;
+        }
+
+        .cart-item-img {
+            width: 90px;
+            height: 130px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-item-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .cart-item-author {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            margin-bottom: auto;
+        }
+
+        .cart-item-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        .cart-quantity button {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+        }
+
+        .cart-quantity button:active {
+            transform: scale(0.9);
+        }
+
+        .cart-quantity span {
+            font-weight: 600;
+            width: 24px;
+            text-align: center;
+        }
+
+        .cart-item-price {
+            text-align: right;
+        }
+
+        .cart-price-new {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .cart-price-old {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+            text-decoration: line-through;
+        }
+
+        .cart-remove-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .cart-remove-btn:hover {
+            color: var(--accent);
+        }
+
+        .cart-sidebar {
+            background: #fff;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            height: fit-content;
+        }
+
+        .cart-summary-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: var(--text-medium);
+        }
+
+        .cart-summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-top: 24px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-checkout:hover {
+            background: var(--primary-dark);
+        }
+
+        @media (max-width: 900px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cart-item {
+                padding: 16px;
+                gap: 14px;
+            }
+
+            .cart-item-img {
+                width: 70px;
+                height: 100px;
+            }
+
+            .cart-item-title {
+                font-size: 1rem;
+            }
+
+            .cart-item-author {
+                font-size: 0.8rem;
+            }
+
+            .cart-price-new {
+                font-size: 1.1rem;
+            }
+
+            .cart-item-bottom {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M8 6C8 4.89 8.89 4 10 4H30C31.1 4 32 4.89 32 6V34C32 35.1 31.1 36 30 36H10C8.89 36 8 35.1 8 34V6Z"
+                            fill="#346156" opacity="0.2" />
+                        <path d="M12 8H28V32H12V8Z" fill="#346156" opacity="0.4" />
+                        <path
+                            d="M6 10C6 8.89 6.89 8 8 8H26C27.1 8 28 8.89 28 10V36C28 37.1 27.1 38 26 38H8C6.89 38 6 37.1 6 36V10Z"
+                            fill="#346156" />
+                        <rect x="10" y="14" width="12" height="2" rx="1" fill="white" />
+                        <rect x="10" y="19" width="10" height="2" rx="1" fill="white" opacity="0.7" />
+                        <rect x="10" y="24" width="8" height="2" rx="1" fill="white" opacity="0.5" />
+                    </svg>
+                </div>
+                <div><span class="logo-text">ХИРАД</span><span class="logo-sub">книжный магазин</span></div>
+            </a>
+            <nav class="main-nav">
+                <div class="nav-item"><a href="index.html" class="nav-link">Главная</a></div>
+                <div class="nav-item"><a href="genres.html?genre=all" class="nav-link">Жанры</a></div>
+                
+                
+            </nav>
+
+            <!-- Mobile toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="search-bar" id="searchBar">
+                <input type="text" placeholder="Поиск книг, авторов..." id="searchInput">
+                <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg></span>
+            </div>
+
+            <div class="header-actions">
+                <a href="favorites.html" class="header-action-btn" id="favoritesBtn" title="Избранное"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg><span class="badge">3</span></a>
+                <a href="cart.html" class="header-action-btn" id="cartBtn" title="Корзина"
+                    style="color:var(--primary);"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg><span class="badge" id="cartBadge" style="background:var(--primary);">2</span></a>
+                <a href="profile.html" class="header-action-btn" id="profileBtn" title="Профиль"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a><span>/</span><span>Корзина</span>
+            </div>
+            <h1>Корзина покупок</h1>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="cart-layout">
+            <div class="cart-items">
+                <!-- Item 1 -->
+                <div class="cart-item">
+                    <img class="cart-item-img" src="assets/images/book1.png" alt="Зима лжи"
+                        style="object-fit:cover;padding:0;">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">Зима лжи</div>
+                        <div class="cart-item-author">Екатерина Иванова</div>
+                        <div class="cart-item-bottom">
+                            <div class="cart-quantity">
+                                <button>-</button><span>1</span><button>+</button>
+                            </div>
+                            <div class="cart-item-price">
+                                <div class="cart-price-new">85 000 сум</div>
+                                <div class="cart-price-old">100 000 сум</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="cart-remove-btn" title="Удалить"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+                            height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg></button>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="cart-item">
+                    <img class="cart-item-img" src="assets/images/book2.png" alt="Серебряный лес"
+                        style="object-fit:cover;padding:0;">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">Серебряный лес</div>
+                        <div class="cart-item-author">Елена Волкова</div>
+                        <div class="cart-item-bottom">
+                            <div class="cart-quantity">
+                                <button>-</button><span>1</span><button>+</button>
+                            </div>
+                            <div class="cart-item-price">
+                                <div class="cart-price-new">110 000 сум</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="cart-remove-btn" title="Удалить"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+                            height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg></button>
+                </div>
+            </div>
+
+            <div class="cart-sidebar">
+                <h3 class="cart-summary-title">Ваш заказ</h3>
+                <div class="cart-summary-row"><span>Товары (2)</span><span>210 000 сум</span></div>
+                <div class="cart-summary-row"><span>Скидка</span><span style="color:#c75050">-15 000 сум</span></div>
+                <div class="cart-summary-row"><span>Доставка</span><span>Бесплатно</span></div>
+                <div class="cart-summary-total"><span>К оплате</span><span>195 000 сум</span></div>
+
+                <button class="btn-checkout" onclick="alert('Переход к оформлению заказа')">
+                    Перейти к оформлению
+                </button>
+                <p style="font-size:0.8rem;color:#888;text-align:center;margin-top:16px;">Доставка по всему Узбекистану
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTTOM NAV MOBILE (No Cart button in bottom nav typically, but we should match the others) -->
+        <nav class="bottom-nav" id="bottomNav">
+        <a href="index.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="bn-label">Главная</span>
+        </a>
+        <a href="cart.html" class="bn-item active">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="bn-label">Корзина</span>
+        </a>
+        <button class="bn-item bn-center" id="mobileSearchBtn">
+            <div class="bn-center-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+            <span class="bn-label">Поиск</span>
+        </button>
+        <a href="favorites.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="bn-label">Избранное</span>
+        </a>
+        <a href="profile.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="bn-label">Профиль</span>
+        </a>
+    </nav>
+
+    <div class="mobile-search-overlay" id="mobileSearchOverlay">
+        <div class="mobile-search-top">
+            <button class="ms-back-btn" id="mobileSearchClose"><svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="m19 12H5" />
+                    <polyline points="12 19 5 12 12 5" />
+                </svg></button>
+            <div class="ms-input-wrap">
+                <div class="ms-input-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg></div>
+                <input type="text" id="mobileSearchInput" placeholder="Поиск...">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

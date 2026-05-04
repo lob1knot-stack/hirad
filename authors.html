@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Авторы книг — ХИРАД книжный магазин">
+    <title>Авторы — ХИРАД</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M8 6C8 4.89 8.89 4 10 4H30C31.1 4 32 4.89 32 6V34C32 35.1 31.1 36 30 36H10C8.89 36 8 35.1 8 34V6Z"
+                            fill="#346156" opacity="0.2" />
+                        <path d="M12 8H28V32H12V8Z" fill="#346156" opacity="0.4" />
+                        <path
+                            d="M6 10C6 8.89 6.89 8 8 8H26C27.1 8 28 8.89 28 10V36C28 37.1 27.1 38 26 38H8C6.89 38 6 37.1 6 36V10Z"
+                            fill="#346156" />
+                        <rect x="10" y="14" width="12" height="2" rx="1" fill="white" />
+                        <rect x="10" y="19" width="10" height="2" rx="1" fill="white" opacity="0.7" />
+                        <rect x="10" y="24" width="8" height="2" rx="1" fill="white" opacity="0.5" />
+                    </svg>
+                </div>
+                <div><span class="logo-text">ХИРАД</span><span class="logo-sub">книжный магазин</span></div>
+            </a>
+            <nav class="main-nav">
+                <div class="nav-item"><a href="index.html" class="nav-link">Главная</a></div>
+                <div class="nav-item">
+                    <div class="nav-link">Жанры
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </div>
+                    <div class="dropdown">
+                        <a href="genres.html?genre=all" class="dropdown-item"><span class="d-icon">📚</span>Все
+                            жанры</a>
+                        <a href="genres.html?genre=roman" class="dropdown-item"><span class="d-icon">📖</span>Романы</a>
+                        <a href="genres.html?genre=detective" class="dropdown-item"><span
+                                class="d-icon">🔍</span>Детективы</a>
+                        <a href="genres.html?genre=fantasy" class="dropdown-item"><span
+                                class="d-icon">✨</span>Фэнтези</a>
+                        <a href="genres.html?genre=horror" class="dropdown-item"><span class="d-icon">🌑</span>Ужасы</a>
+                        <a href="genres.html?genre=scifi" class="dropdown-item"><span class="d-icon">🚀</span>Науч.
+                            фантастика</a>
+                        <a href="genres.html?genre=business" class="dropdown-item"><span
+                                class="d-icon">💼</span>Бизнес</a>
+                        <a href="genres.html?genre=children" class="dropdown-item"><span
+                                class="d-icon">🧒</span>Детские</a>
+                        <a href="genres.html?genre=science" class="dropdown-item"><span
+                                class="d-icon">🔬</span>Наука</a>
+                        <a href="genres.html?genre=comics" class="dropdown-item"><span
+                                class="d-icon">🎨</span>Комиксы</a>
+                    </div>
+                </div>
+                
+                
+            </nav>
+            <button class="mobile-nav-toggle" id="mobileNavToggle"><span></span><span></span><span></span></button>
+            <div class="search-bar">
+                <input type="text" placeholder="Поиск авторов...">
+                <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg></span>
+            </div>
+            <div class="header-actions">
+                <a href="favorites.html" class="header-action-btn" id="favoritesBtn" title="Избранное"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg><span class="badge">3</span></a>
+                <a href="cart.html" class="header-action-btn" id="cartBtn" title="Корзина"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg><span class="badge" id="cartBadge">2</span></a>
+                <a href="profile.html" class="header-action-btn" id="profileBtn" title="Профиль"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-panel">
+            <a href="index.html" class="mobile-nav-link">🏠 Главная</a>
+            <div class="mobile-nav-link" id="mobileGenresToggle">📚 Жанры
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </div>
+            <div class="mobile-submenu" id="mobileGenresMenu">
+                <a href="genres.html?genre=all">Все жанры</a>
+                <a href="genres.html?genre=roman">Романы</a>
+                <a href="genres.html?genre=detective">Детективы</a>
+                <a href="genres.html?genre=fantasy">Фэнтези</a>
+                <a href="genres.html?genre=business">Бизнес</a>
+                <a href="genres.html?genre=children">Детские</a>
+            </div>
+            
+            
+        </div>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a><span>/</span><span>Авторы</span>
+            </div>
+            <h1>Наши авторы</h1>
+            <p>Откройте для себя талантливых писателей и их литературные шедевры</p>
+        </div>
+    </section>
+
+    <!-- AUTHORS GRID -->
+    <section class="section">
+        <div class="container">
+            <div class="authors-page-grid" id="authorsPageGrid"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-text">ХИРАД</div>
+                    <p>Ваш надёжный книжный магазин с доставкой по всему Узбекистану.</p>
+                    <div class="footer-social">
+                        <a href="#"><i data-lucide="instagram"></i></a>
+                        <a href="#"><i data-lucide="facebook"></i></a>
+                        <a href="#"><i data-lucide="send"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Жанры</h4>
+                    <ul>
+                        <li><a href="genres.html?genre=roman">Романы</a></li>
+                        <li><a href="genres.html?genre=detective">Детективы</a></li>
+                        <li><a href="genres.html?genre=fantasy">Фэнтези</a></li>
+                        <li><a href="genres.html?genre=business">Бизнес</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Покупателям</h4>
+                    <ul>
+                        <li><a href="#">Как заказать</a></li>
+                        <li><a href="#">Доставка</a></li>
+                        <li><a href="#">Оплата</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="tel:+998951234567">📞 +998 (95) 123-45-67</a></li>
+                        <li><a href="mailto:info@hirad.uz">📧 info@hirad.uz</a></li>
+                        <li><a href="contacts.html">Написать нам</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 ХИРАД. Все права защищены.</div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i data-lucide="chevron-up" style="width:24px;height:24px;"></i></button>
+
+    <script src="script.js"></script>
+    <script>
+        const authorsData = [
+            { name: 'Фёдор Достоевский', genre: 'Классика', books: 42, rating: 4.9, emoji: '✍', color: ['#8fa39e', '#5c7a74'], desc: 'Великий русский писатель, мастер психологической прозы. Автор «Преступления и наказания», «Идиота» и «Братьев Карамазовых».' },
+            { name: 'Лев Толстой', genre: 'Классика', books: 38, rating: 4.9, emoji: '📜', color: ['#c2a67a', '#8b6f4e'], desc: 'Один из величайших писателей мировой литературы. Автор эпического романа «Война и мир» и «Анны Карениной».' },
+            { name: 'Антон Чехов', genre: 'Классика', books: 55, rating: 4.8, emoji: '🎭', color: ['#9bb0a8', '#6a8b80'], desc: 'Мастер короткого рассказа и пьесы. Его произведения переведены на все основные языки мира.' },
+            { name: 'Александр Пушкин', genre: 'Поэзия', books: 30, rating: 4.9, emoji: '🖋', color: ['#b8a090', '#8b7060'], desc: 'Основоположник современного русского литературного языка. Поэт, прозаик, драматург.' },
+            { name: 'Михаил Булгаков', genre: 'Фантастика', books: 22, rating: 4.8, emoji: '🌙', color: ['#a68b6b', '#7a5f43'], desc: 'Автор культового романа «Мастер и Маргарита», ставшего символом русской литературы XX века.' },
+            { name: 'Анна Ахматова', genre: 'Поэзия', books: 18, rating: 4.7, emoji: '🌹', color: ['#c2a67a', '#9b7a55'], desc: 'Крупнейший поэт Серебряного века. Её лирика отличается глубиной чувств и исторической памятью.' },
+            { name: 'Борис Пастернак', genre: 'Классика', books: 16, rating: 4.7, emoji: '❄', color: ['#8fa39e', '#5c7a74'], desc: 'Лауреат Нобелевской премии по литературе. Автор романа «Доктор Живаго».' },
+            { name: 'Иван Тургенев', genre: 'Классика', books: 28, rating: 4.6, emoji: '🌿', color: ['#9bb0a8', '#6a8b80'], desc: 'Мастер реалистической прозы. Его «Отцы и дети» стали вехой в истории русской литературы.' },
+            { name: 'Николай Гоголь', genre: 'Сатира', books: 24, rating: 4.8, emoji: '🎪', color: ['#b8a090', '#8b7060'], desc: 'Создатель «Мёртвых душ» и «Ревизора». Его особый юмор и мистика уникальны в мировой литературе.' },
+            { name: 'Марина Цветаева', genre: 'Поэзия', books: 20, rating: 4.7, emoji: '🔥', color: ['#c2a67a', '#8b6f4e'], desc: 'Одна из крупнейших поэтов XX века. Её творчество отличается страстностью и эмоциональной глубиной.' },
+            { name: 'Максим Горький', genre: 'Реализм', books: 32, rating: 4.5, emoji: '⚓', color: ['#a68b6b', '#7a5f43'], desc: 'Основоположник советской литературы. Автор автобиографической трилогии и пьесы «На дне».' },
+            { name: 'Александр Куприн', genre: 'Реализм', books: 26, rating: 4.6, emoji: '💎', color: ['#8fa39e', '#5c7a74'], desc: 'Мастер реалистического рассказа. Его «Гранатовый браслет» — жемчужина русской любовной прозы.' },
+            { name: 'Виктор Пелевин', genre: 'Постмодернизм', books: 19, rating: 4.4, emoji: '🧠', color: ['#9bb0a8', '#6a8b80'], desc: 'Один из наиболее читаемых современных русских писателей. Автор «Generation П» и «ДПП (нн)».' },
+            { name: 'Людмила Улицкая', genre: 'Современная проза', books: 21, rating: 4.5, emoji: '🌸', color: ['#c2a67a', '#9b7a55'], desc: 'Лауреат многих литературных премий. Её романы исследуют сложный мир человеческих отношений.' },
+            { name: 'Захар Прилепин', genre: 'Современная проза', books: 15, rating: 4.3, emoji: '🗡', color: ['#b8a090', '#8b7060'], desc: 'Один из ярких представителей современной русской прозы. Лауреат премии «Национальный бестселлер».' },
+            { name: 'Евгений Водолазкин', genre: 'Историческая проза', books: 8, rating: 4.6, emoji: '⛪', color: ['#a68b6b', '#7a5f43'], desc: 'Автор «Лавра» — романа, ставшего открытием в современной русской литературе.' },
+        ];
+
+        function renderAuthors() {
+            const grid = document.getElementById('authorsPageGrid');
+            grid.innerHTML = authorsData.map((a, i) => `
+        <div class="author-page-card" onclick="window.location='genres.html?genre=all'">
+            <div class="author-page-avatar">
+                <div style="background:linear-gradient(135deg,${a.color[0]},${a.color[1]});">${a.emoji}</div>
+            </div>
+            <div class="author-page-name">${a.name}</div>
+            <div class="author-page-genre">${a.genre}</div>
+            <div class="author-page-desc">${a.desc}</div>
+            <div class="author-page-stats">
+                <div class="author-stat"><div class="author-stat-num">${a.books}</div><div class="author-stat-label">книг</div></div>
+                <div class="author-stat"><div class="author-stat-num">${a.rating}</div><div class="author-stat-label">рейтинг</div></div>
+            </div>
+            <a class="author-page-btn" href="genres.html?genre=all">Все книги</a>
+        </div>
+    `).join('');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAuthors();
+        });
+    </script>
+
+    <!-- MOBILE BOTTOM NAV + SEARCH OVERLAY -->
+        <nav class="bottom-nav" id="bottomNav">
+        <a href="index.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="bn-label">Главная</span>
+        </a>
+        <a href="cart.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="bn-label">Корзина</span>
+        </a>
+        <button class="bn-item bn-center" id="mobileSearchBtn">
+            <div class="bn-center-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+            <span class="bn-label">Поиск</span>
+        </button>
+        <a href="favorites.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="bn-label">Избранное</span>
+        </a>
+        <a href="profile.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="bn-label">Профиль</span>
+        </a>
+    </nav>
+    <div class="mobile-search-overlay" id="mobileSearchOverlay">
+        <div class="mobile-search-top">
+            <button class="ms-back-btn" id="mobileSearchClose">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m19 12H5" />
+                    <polyline points="12 19 5 12 12 5" />
+                </svg>
+            </button>
+            <div class="ms-input-wrap">
+                <div class="ms-input-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </div>
+                <input type="text" id="mobileSearchInput" placeholder="Поиск книг, авторов...">
+            </div>
+        </div>
+        <div class="mobile-search-body">
+            <div class="ms-section-title">Популярные запросы</div>
+            <div class="ms-tags">
+                <span class="ms-tag">Достоевский</span><span class="ms-tag">Толстой</span>
+                <span class="ms-tag">Детектив</span><span class="ms-tag">Фэнтези</span>
+                <span class="ms-tag">Бестселлер</span><span class="ms-tag">Новинки</span>
+            </div>
+            <div class="ms-section-title">Жанры</div>
+            <div class="ms-genre-chips">
+                <a class="ms-genre-chip" href="genres.html?genre=roman">📖 Романы</a>
+                <a class="ms-genre-chip" href="genres.html?genre=detective">🔍 Детективы</a>
+                <a class="ms-genre-chip" href="genres.html?genre=fantasy">✨ Фэнтези</a>
+                <a class="ms-genre-chip" href="genres.html?genre=business">💼 Бизнес</a>
+                <a class="ms-genre-chip" href="genres.html?genre=children">🧒 Детские</a>
+                <a class="ms-genre-chip" href="genres.html?genre=science">🔬 Наука</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Избранное — ХИРАД книжный магазин">
+    <title>Избранное — ХИРАД</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .favorites-empty {
+            text-align: center;
+            padding: 80px 20px;
+            display: none;
+        }
+
+        .favorites-empty-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            color: #ddd;
+        }
+
+        .favorites-empty h2 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .favorites-empty p {
+            color: var(--text-medium);
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M8 6C8 4.89 8.89 4 10 4H30C31.1 4 32 4.89 32 6V34C32 35.1 31.1 36 30 36H10C8.89 36 8 35.1 8 34V6Z"
+                            fill="#346156" opacity="0.2" />
+                        <path d="M12 8H28V32H12V8Z" fill="#346156" opacity="0.4" />
+                        <path
+                            d="M6 10C6 8.89 6.89 8 8 8H26C27.1 8 28 8.89 28 10V36C28 37.1 27.1 38 26 38H8C6.89 38 6 37.1 6 36V10Z"
+                            fill="#346156" />
+                        <rect x="10" y="14" width="12" height="2" rx="1" fill="white" />
+                        <rect x="10" y="19" width="10" height="2" rx="1" fill="white" opacity="0.7" />
+                        <rect x="10" y="24" width="8" height="2" rx="1" fill="white" opacity="0.5" />
+                    </svg>
+                </div>
+                <div><span class="logo-text">ХИРАД</span><span class="logo-sub">книжный магазин</span></div>
+            </a>
+            <nav class="main-nav">
+                <div class="nav-item"><a href="index.html" class="nav-link">Главная</a></div>
+                <div class="nav-item">
+                    <div class="nav-link">Жанры <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg></div>
+                    <div class="dropdown">
+                        <a href="genres.html?genre=all" class="dropdown-item"><span class="d-icon">📚</span>Все
+                            жанры</a>
+                        <a href="genres.html?genre=roman" class="dropdown-item"><span class="d-icon">📖</span>Романы</a>
+                        <a href="genres.html?genre=detective" class="dropdown-item"><span
+                                class="d-icon">🔍</span>Детективы</a>
+                        <a href="genres.html?genre=fantasy" class="dropdown-item"><span
+                                class="d-icon">✨</span>Фэнтези</a>
+                        <a href="genres.html?genre=business" class="dropdown-item"><span
+                                class="d-icon">💼</span>Бизнес</a>
+                        <a href="genres.html?genre=children" class="dropdown-item"><span
+                                class="d-icon">🧒</span>Детские</a>
+                    </div>
+                </div>
+                
+                
+            </nav>
+
+            <!-- Mobile toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="search-bar" id="searchBar">
+                <input type="text" placeholder="Поиск книг, авторов..." id="searchInput">
+                <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg></span>
+            </div>
+
+            <div class="header-actions">
+                <a href="favorites.html" class="header-action-btn" id="favoritesBtn" title="Избранное"
+                    style="color:var(--primary);"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                        viewBox="0 0 24 24" fill="var(--primary)" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg><span class="badge">3</span></a>
+                <a href="cart.html" class="header-action-btn" id="cartBtn" title="Корзина"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg><span class="badge" id="cartBadge">2</span></a>
+                <a href="profile.html" class="header-action-btn" id="profileBtn" title="Профиль"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a><span>/</span><span>Избранное</span>
+            </div>
+            <h1>Избранные книги</h1>
+            <p>Книги, которые вы отложили для покупки</p>
+        </div>
+    </section>
+
+    <!-- FAVORITES CONTENT -->
+    <section class="section" style="min-height: 400px;">
+        <div class="container">
+            <div class="books-grid" id="favoritesGrid"></div>
+
+            <div class="favorites-empty" id="favoritesEmpty">
+                <svg class="favorites-empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <h2>В избранном пока пусто</h2>
+                <p>Добавляйте книги в избранное, чтобы не потерять их и купить позже.</p>
+                <a href="genres.html?genre=all" class="btn-hero" style="display:inline-flex;">Перейти в каталог</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">© 2026 ХИРАД. Все права защищены.</div>
+        </div>
+    </footer>
+
+    <!-- BOTTOM NAV MOBILE -->
+        <nav class="bottom-nav" id="bottomNav">
+        <a href="index.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="bn-label">Главная</span>
+        </a>
+        <a href="cart.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="bn-label">Корзина</span>
+        </a>
+        <button class="bn-item bn-center" id="mobileSearchBtn">
+            <div class="bn-center-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+            <span class="bn-label">Поиск</span>
+        </button>
+        <a href="favorites.html" class="bn-item active">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="bn-label">Избранное</span>
+        </a>
+        <a href="profile.html" class="bn-item ">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="bn-label">Профиль</span>
+        </a>
+    </nav>
+
+    <!-- SEARCH MOBILE OVERLAY -->
+    <div class="mobile-search-overlay" id="mobileSearchOverlay">
+        <div class="mobile-search-top">
+            <button class="ms-back-btn" id="mobileSearchClose"><svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="m19 12H5" />
+                    <polyline points="12 19 5 12 12 5" />
+                </svg></button>
+            <div class="ms-input-wrap">
+                <div class="ms-input-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg></div>
+                <input type="text" id="mobileSearchInput" placeholder="Поиск...">
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('favoritesGrid');
+            // Мок: показываем 3 избранные книги
+            let html = '';
+            for (let i = 0; i < 3; i++) {
+                // Заменяем иконку сердечка на закрашенную
+                let card = createBookCard(i * 3 + 2);
+                card = card.replace('fill="none"', 'fill="#c75050"').replace('stroke="currentColor"', 'stroke="#c75050"').replace('data-filled="false"', 'data-filled="true"');
+                html += card;
+            }
+            grid.innerHTML = html;
+        });
+    </script>
+</body>
+
+</html>
