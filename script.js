@@ -131,7 +131,7 @@ function addToCart(e, title, btn) {
     btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Добавлено`;
     showToast(`«${title}» добавлена в корзину`);
     // Update cart badge
-    const badges = document.querySelectorAll('#cartBtn .badge');
+    const badges = document.querySelectorAll('#cartBtn .badge, #cartBadgeBottom');
     badges.forEach(b => b.textContent = parseInt(b.textContent || 0) + 1);
     setTimeout(() => { btn.style.background = ''; btn.innerHTML = orig; }, 1500);
 }
